@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1 Practice: 5 Exercises</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; background: #f0f2f5; }
+        .exercise-box { background: white; padding: 20px; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #007bff; padding-bottom: 10px; color: #333; }
+        button { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result-area { margin-top: 15px; padding: 10px; border: 1px dashed #ccc; min-height: 50px; }
+        
+        /* Styles specific for exercises */
+        .photo-card { display: inline-block; width: 120px; margin: 5px; text-align: center; border: 1px solid #ddd; padding: 5px; }
+        .photo-card img { width: 100%; height: auto; }
+        .todo-item { padding: 5px; border-bottom: 1px solid #eee; }
+        .todo-done { color: green; text-decoration: line-through; }
+        .error-msg { color: red; font-weight: bold; background: #ffe6e6; padding: 10px; }
+        .user-table { width: 100%; border-collapse: collapse; }
+        .user-table th, .user-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="exercise-box">
+        <h2>1. Post Titles (Simple List)</h2>
+        <button id="btn-1">Load Titles</button>
+        <ul id="list-1" class="result-area"></ul>
+    </div>
+
+    <div class="exercise-box">
+        <h2>2. Photo Gallery (Attributes)</h2>
+        <button id="btn-2">Load Photos</button>
+        <div id="div-2" class="result-area"></div>
+    </div>
+
+    <div class="exercise-box">
+        <h2>3. Completed Todos (Filtering)</h2>
+        <button id="btn-3">Show Done Tasks</button>
+        <ul id="list-3" class="result-area"></ul>
+    </div>
+
+    <div class="exercise-box">
+        <h2>4. User Table (Nested Data)</h2>
+        <button id="btn-4">Load User Data</button>
+        <table class="user-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Company</th></tr></thead>
+            <tbody id="tbody-4"></tbody>
+        </table>
+    </div>
+
+    <div class="exercise-box">
+        <h2>5. Find User by ID (Error Handling)</h2>
+        <input type="number" id="input-5" placeholder="Enter ID (1-10)" style="padding:8px;">
+        <button id="btn-5">Search</button>
+        <div id="result-5" class="result-area"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

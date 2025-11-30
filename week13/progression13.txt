@@ -1,0 +1,48 @@
+export async function initAuth() {
+  const authenticated = await keycloak.init({ onLoad: 'login-required' });
+  if (!authenticated) return keycloak.login();    => ตรวจ check ว่าถ้าไม่ได้ทำการ login ให้ส่งไปที่หน้า login ก่อน
+
+  const name =
+    keycloak.tokenParsed?.name ||
+    keycloak.tokenParsed?.preferred_username;    => ดึงข้อมูลผู้ใช้จาก Token
+
+  const el =
+    document.querySelector('.ecors-fullname') ||
+    document.querySelector('[data-testid="ecors-fullname"]');   => หา element ที่มี class หรือ test-id ชื่อ ecors-fullname
+
+  if (el) el.textContent = name || '';   => ถ้าเจอ ให้เอาชื่อไปแสดง
+
+  // set studentId
+  window.currentStudentId = keycloak.tokenParsed?.preferred_username;
+
+  // ใช้ redirect ไปหน้า home หลัง logout
+  window.ecorsLogout = logout;
+}
+
+
+export function logout() {
+  let redirectURL;
+
+  // dev (localhost)
+  if (window.location.hostname === "localhost") {
+    redirectURL = "http://localhost:5173/";
+  }
+
+  // production 
+  else {
+    redirectURL = window.location.origin + "/intproj25/cs3/itb-ecors/";
+  }
+
+  return keycloak.logout({
+    redirectUri: redirectURL
+  });                         => ส่งคำสั่ง logout ไปหา Keycloak พร้อมบอกว่าเสร็จแล้วให้ไปไหน
+}    => funciont ออกจากระบบโดยมีการจัดการเรื่อง redirect
+
+
+export function getStudentId() {
+  return keycloak.tokenParsed?.preferred_username || null;
+}
+
+export function getToken() {
+  return keycloak.token;
+}
